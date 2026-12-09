@@ -23,3 +23,6 @@ frontend-legacy/
 # 工具产物与临时目录（防止复发）
 .screenshots/
 .trae-html-share-packages/
+
+# Office 临时锁定文件
+~$*
