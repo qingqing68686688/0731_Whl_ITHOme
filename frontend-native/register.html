@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-09 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - IT之家</title>
+  <link rel="icon" type="image/png" href="images/favicon-ithome.png">
+  <meta name="description" content="IT之家 注册页">
+  <link rel="stylesheet" href="css/wanghuilin.css?v=20261209-1">
+  <link rel="stylesheet" href="css/wanghl-home.css?v=20261209-3">
+  <link rel="stylesheet" href="css/wanghl-login.css?v=20261209-2">
+</head>
+<body class="login-page register-page">
+  <header class="lg-header">
+    <div class="lg-header-inner">
+      <a href="index.html" aria-label="IT之家首页"><img src="images/logo-ithome-dark.svg" alt="IT之家"></a>
+      <span>|</span>
+      <span>注册</span>
+      <a class="back" href="login.html">已有账号？去登录 »</a>
+    </div>
+  </header>
+
+  <main class="lg-wrap">
+    <section class="lg-card register-card">
+      <h1 class="reg-title">创建 IT之家账号</h1>
+      <p class="reg-sub">注册后可参与评论、收藏文章、提升等级</p>
+
+      <form class="lg-form" id="form-register" novalidate>
+        <div class="lg-field"><input id="reg-nickname" type="text" maxlength="20" placeholder="昵称（必填）" autocomplete="nickname"></div>
+        <div class="lg-field"><input id="reg-password" type="password" maxlength="20" placeholder="密码（6-20 位）" autocomplete="new-password"></div>
+        <div class="lg-field"><input id="reg-password2" type="password" maxlength="20" placeholder="确认密码" autocomplete="new-password"></div>
+        <div class="lg-field half">
+          <input id="reg-phone" type="tel" maxlength="11" placeholder="手机号（必填）">
+          <input id="reg-email" type="email" placeholder="邮箱（选填）">
+        </div>
+        <p class="reg-error" id="reg-error" hidden></p>
+        <label class="lg-agree">
+          <input type="checkbox" id="reg-agree">
+          <span>我已阅读并同意 <a href="#" class="js-tip">《用户协议》</a> 和 <a href="#" class="js-tip">《隐私政策》</a></span>
+        </label>
+        <button type="submit" class="lg-submit">注 册</button>
+        <p class="lg-tip">已有账号？<a href="login.html">立即登录</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="lg-footer">IT之家，软媒旗下科技门户网站 - 爱科技，爱这里。</footer>
+
+  <script src="js/wanghl-common.js?v=20261209-3"></script>
+  <script>
+    (function () {
+      var WHL = window.WHL;
+      var form = document.getElementById('form-register');
+      var errEl = document.getElementById('reg-error');
+      var pEl = document.getElementById('reg-password');
+      var p2El = document.getElementById('reg-password2');
+      var nEl = document.getElementById('reg-nickname');
+      var phEl = document.getElementById('reg-phone');
+      var emEl = document.getElementById('reg-email');
+      var agreeEl = document.getElementById('reg-agree');
+
+      function clearError() {
+        errEl.hidden = true;
+        errEl.textContent = '';
+        Array.prototype.forEach.call(document.querySelectorAll('.lg-field input.invalid'), function (el) {
+          el.classList.remove('invalid');
+        });
+      }
+
+      function showError(msg, input) {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+        if (input) {
+          input.classList.add('invalid');
+          input.focus();
+        }
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('.lg-field input'), function (input) {
+        input.addEventListener('input', function () {
+          input.classList.remove('invalid');
+          if (!errEl.hidden) clearError();
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.js-tip'), function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          WHL.toast('该页面为课程演示占位');
+        });
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearError();
+
+        var nicknameRaw = nEl.value;
+        var nickname = nicknameRaw.trim();
+        var password = pEl.value;
+        var password2 = p2El.value;
+        var phone = phEl.value.trim();
+        var email = emEl.value.trim();
+
+        if (!nickname) {
+          showError('昵称不能为空', nEl); return;
+        }
+        if (/^\s/.test(nicknameRaw)) {
+          showError('昵称不能以空格开头', nEl); return;
+        }
+        if (password.length < 6 || password.length > 20) {
+          showError('密码长度需为 6-20 位', pEl); return;
+        }
+        if (password !== password2) {
+          showError('两次输入的密码不一致', p2El); return;
+        }
+        if (!phone) {
+          showError('手机号不能为空', phEl); return;
+        }
+        if (!/^1[3-9]\d{9}$/.test(phone)) {
+          showError('手机号格式不正确', phEl); return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('邮箱格式不正确', emEl); return;
+        }
+        if (!agreeEl.checked) {
+          showError('请先阅读并同意用户协议和隐私政策'); return;
+        }
+
+        var btn = form.querySelector('.lg-submit');
+        btn.disabled = true;
+        btn.textContent = '注册中...';
+        try {
+          await WHL.request('/user/register', {
+            method: 'POST',
+            body: {
+              username: nickname,
+              password: password,
+              nickname: nickname,
+              phone: phone,
+              email: email
+            }
+          });
+          WHL.toast('注册成功，正在前往登录...');
+          setTimeout(function () {
+            location.href = 'login.html?username=' + encodeURIComponent(username);
+          }, 800);
+        } catch (err) {
+          showError(err.message || '注册失败');
+          btn.disabled = false;
+          btn.textContent = '注 册';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

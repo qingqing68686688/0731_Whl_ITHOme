@@ -1,0 +1,17 @@
+/* 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-07 */
+/* IT资讯页标题区专项样式：独立文件，避免浏览器缓存旧 CSS 导致不生效 */
+
+/* 搜索框上方留白（16px）与“热搜行”到搜索框的视觉留白保持一致 */
+body.home-page:not(.site-home) .news-head {
+  height: auto;
+  padding-top: 16px;
+  align-items: center;
+}
+
+/* 标题垂直位置：向下微调 2px */
+body.home-page:not(.site-home) .news-title { position: relative; top: 15px; }
+
+/* 搜索行整体向下移动：上间距 16px 的 2 倍，即 32px */
+body.home-page:not(.site-home) .search-wrap { width: 300px; text-align: left; margin-top: 32px; }
+body.home-page:not(.site-home) .search-box { width: 100%; margin-left: 0; }
+body.home-page:not(.site-home) .hot-words { justify-content: flex-start; margin-top: 12px; padding-left: 0; }

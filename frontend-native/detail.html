@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-08 -->
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章详情 - IT之家</title>
+  <link rel="icon" type="image/png" href="images/favicon-ithome.png">
+  <meta name="description" content="IT之家仿站 - 文章详情（课程实践项目）">
+  <link rel="stylesheet" href="css/wanghuilin.css?v=20261209-1">
+  <link rel="stylesheet" href="css/wanghl-home.css?v=20261209-3">
+  <link rel="stylesheet" href="css/wanghl-auth.css?v=20261209-1">
+  <link rel="stylesheet" href="css/wanghl-detail.css?v=20261209-6">
+</head>
+<body class="home-page site-home detail-page">
+  <!-- ① 主导航（sticky 吸顶） -->
+  <header class="topbar" id="topbar">
+    <div class="site-container topbar-inner">
+      <a class="brand" href="index.html?v=20261208-20" aria-label="IT之家首页"><img src="images/logo-ithome-dark.svg" alt="IT之家"></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html?v=20261208-20">首页</a>
+        <a href="circle.html?v=20261208-20">IT圈</a>
+        <a href="zuihuimai.html?v=20261208-20">最会买</a>
+      </nav>
+      <nav class="user-nav" aria-label="用户导航">
+        <div class="nav-item has-drop">
+          <a href="#">设置 ▾</a>
+          <div class="dropdown dropdown-settings">
+            <div class="set-row">
+              <span class="set-label">日夜间</span>
+              <span class="seg" data-key="mode"><span data-val="auto" class="on">随系统</span><span data-val="light">浅色</span><span data-val="dark">深色</span></span>
+            </div>
+            <div class="set-row">
+              <span class="set-label">主题色</span>
+              <span class="switch" data-key="theme" data-val="black" role="switch" aria-checked="false"><span class="knob">黑色</span></span>
+            </div>
+          </div>
+        </div>
+        <a href="tougao.html?v=20261208-20">投稿</a>
+        <div class="nav-item has-drop">
+          <a href="#">订阅 ▾</a>
+          <div class="dropdown dropdown-sub">
+            <a href="https://www.ithome.com/rss/" target="_blank" rel="noopener">RSS订阅</a>
+            <a href="#" class="js-bookmark">收藏IT之家</a>
+          </div>
+        </div>
+        <div class="nav-item has-drop app-drop">
+          <a class="app-entry" href="#">软媒应用</a>
+          <div class="dropdown dropdown-app">
+            <a href="https://m.ruanmei.com/" target="_blank" rel="noopener">App客户端</a>
+            <a href="https://yaozhi.ruanmei.com/" target="_blank" rel="noopener">要知App</a>
+            <a href="https://mofang.ruanmei.com/" target="_blank" rel="noopener">软媒魔方</a>
+          </div>
+        </div>
+        <div class="nav-item has-drop login-item">
+          <a id="user-entry" class="user-entry" href="login.html">
+            <span class="user-name" id="user-name">登录</span>
+          </a>
+          <div class="dropdown dropdown-login">
+            <h4>登录账户，您可以：</h4>
+            <ul class="login-grid">
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>参与评论互动</li>
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M20 4C14 4 8 9 7 16l-3 3h4c8 0 12-7 12-15z"/><path d="M6 18c2-4 5-6 9-7"/></svg></span>评价文章质量</li>
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M3 17l3-9 4 5 2-8 2 8 4-5 3 9z"/><path d="M3 20h18"/></svg></span>开启等级增长</li>
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17l-5.5 3 1.1-6.1L3.1 9.5l6.2-.9z"/></svg></span>收藏有用文章</li>
+            </ul>
+            <a class="login-btn" href="login.html">立即登录/注册</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ② 频道导航 + 搜索 -->
+  <div class="category-bar">
+    <div class="site-container category-inner">
+      <nav class="category-links" aria-label="栏目导航">
+        <div class="cat-row">
+          <a href="list.html?category=业界">业界</a><i class="sep">|</i>
+          <a href="list.html?category=手机">手机</a><i class="sep">|</i>
+          <a href="list.html?category=电脑">电脑</a><i class="sep">|</i>
+          <a href="list.html?category=评测">测评</a><i class="sep">|</i>
+          <a href="list.html?category=视频">视频</a><i class="sep">|</i>
+          <a href="list.html?category=AI">AI</a><i class="sep">|</i>
+          <a href="list.html?category=苹果">苹果</a><i class="sep">|</i>
+          <a href="list.html?category=iPhone">iPhone</a><i class="sep">|</i>
+          <a href="list.html?category=鸿蒙">鸿蒙</a><i class="sep">|</i>
+          <a href="list.html?category=软件">软件</a>
+        </div>
+        <div class="cat-row">
+          <a href="list.html?category=智车">智车</a><i class="sep">|</i>
+          <a href="list.html?category=数码">数码</a><i class="sep">|</i>
+          <a href="list.html?category=学院">学院</a><i class="sep">|</i>
+          <a href="list.html?category=游戏">游戏</a><i class="sep">|</i>
+          <a href="list.html?category=直播">直播</a><i class="sep">|</i>
+          <a href="list.html?category=5G">5G</a><i class="sep">|</i>
+          <a href="list.html?category=微软">微软</a><i class="sep">|</i>
+          <a href="list.html?category=Win10">Win10</a><i class="sep">|</i>
+          <a href="list.html?category=Win11">Win11</a><i class="sep">|</i>
+          <a href="list.html?category=专题">专题</a>
+        </div>
+      </nav>
+      <div class="search-area">
+        <form class="search-box" id="search-form" role="search">
+          <input id="search-input" type="search" placeholder="请输入关键词" aria-label="搜索关键词">
+          <button type="submit">搜索</button>
+        </form>
+        <div class="hot-words">
+          <span class="hw-label">热搜：</span>
+          <a href="list.html?kw=华为">华为</a><a href="list.html?kw=小米">小米</a>
+          <a href="list.html?kw=特斯拉">特斯拉</a><a href="list.html?kw=苹果">苹果</a>
+          <a href="list.html?kw=鸿蒙">鸿蒙</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 快讯条 -->
+  <div class="ticker-wrap">
+    <div class="site-container">
+      <div class="ticker" id="ticker">
+        <a href="detail.html?id=1"><b>1</b><strong>小米卢伟冰：手机行业价格还会继续上涨</strong></a>
+        <a href="detail.html?id=2"><b>2</b><strong>中国选手夺得 Excel 世界冠军</strong></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 正文区 -->
+  <main class="site-container detail-wrap" id="detail-main">
+    <nav class="detail-crumb" id="d-crumb" aria-label="面包屑">
+      <a href="index.html">首页</a><span class="crumb-sep">&gt;</span><a href="list.html">资讯</a><span class="crumb-sep">&gt;</span><span>正文</span>
+    </nav>
+
+    <div class="detail-layout">
+      <!-- 主栏 650px -->
+      <div class="detail-col-main">
+        <h1 class="detail-title" id="d-title">加载中…</h1>
+
+        <div class="detail-meta">
+          <div class="meta-left">
+            <span id="d-time"></span>
+            <span>来源：<span id="d-source">IT之家</span></span>
+            <span>作者：<span id="d-author">IT之家</span></span>
+            <span>责编：<span id="d-editor">汪淼</span></span>
+          </div>
+          <a class="meta-comment" href="#comment-box">评论：<span id="d-comment-count">0</span></a>
+        </div>
+
+        <p class="detail-lead">线索投递：<span id="d-source-lead">IT之家</span> ・ 感谢您的线索分享</p>
+
+        <article class="detail-content" id="d-content">
+          <p class="detail-loading">正文加载中…</p>
+        </article>
+
+        <!-- 分享 + 下载App -->
+        <div class="detail-share-row">
+          <div class="share-rounds" id="d-share">
+            <button type="button" class="share-btn" data-share="微信" aria-label="分享到微信">微</button>
+            <button type="button" class="share-btn" data-share="朋友圈" aria-label="分享到朋友圈">圈</button>
+            <button type="button" class="share-btn" data-share="微博" aria-label="分享到微博">博</button>
+            <button type="button" class="share-btn" data-share="复制链接" aria-label="复制链接">链</button>
+            <button type="button" class="fav-btn" id="d-fav" aria-label="收藏文章">收藏</button>
+          </div>
+          <a class="download-app" id="d-download" href="javascript:void(0)">下载IT之家APP，签到赚金币兑豪礼</a>
+        </div>
+
+        <!-- 文章价值打分 -->
+        <section class="value-card" id="d-value">
+          <div class="value-score">
+            <span class="value-label">文章价值</span>
+            <strong id="d-score">0.0</strong>
+          </div>
+          <div class="value-stars" id="d-stars" aria-label="文章评分"></div>
+          <div class="value-actions">
+            <button type="button" class="value-btn up" data-vote="up">有价值</button>
+            <button type="button" class="value-btn down" data-vote="down">无价值</button>
+          </div>
+        </section>
+
+        <!-- 相关文章 + 关键词 -->
+        <section class="detail-related">
+          <div class="d-sec-head">
+            <h2 class="d-sec-title">相关文章</h2>
+            <div class="keyword-row">关键词：<span id="d-keywords"></span></div>
+          </div>
+          <ul class="related-grid" id="d-related"><li class="d-empty">加载中…</li></ul>
+        </section>
+
+        <!-- 大家都在看 -->
+        <section class="watched">
+          <div class="d-sec-head">
+            <h2 class="d-sec-title">大家都在看</h2>
+            <button type="button" class="watched-refresh" id="d-refresh">换一换</button>
+          </div>
+          <div class="watched-grid" id="d-watched"></div>
+        </section>
+
+        <!-- 评论 -->
+        <section class="comment-box" id="comment-box">
+          <h3 class="comment-title">发表评论</h3>
+          <div class="comment-form">
+            <div class="cf-user" id="cf-user">文明上网，理性发言</div>
+            <textarea id="comment-input" placeholder="说点什么吧…" maxlength="500"></textarea>
+            <div class="cf-foot">
+              <span class="cf-count"><span id="cf-count">0</span>/500</span>
+              <button type="button" class="ai-btn ai-polish-btn" id="ai-polish-btn">AI 润色</button>
+              <button type="button" id="comment-submit">发表评论</button>
+            </div>
+            <div class="ai-polish-box" id="ai-polish-box" hidden></div>
+          </div>
+
+          <div class="comment-group" id="hot-group">
+            <div class="c-head"><h4>热门评论</h4><span id="hot-total"></span></div>
+            <div id="hot-list"><p class="d-empty">暂无热门评论</p></div>
+          </div>
+
+          <div class="comment-group">
+            <div class="c-head">
+              <h4>全部评论</h4>
+              <span id="all-total"></span>
+              <button type="button" class="ai-btn" id="ai-comment-btn">AI 总结评论</button>
+            </div>
+            <div class="ai-comment-summary" id="ai-comment-summary" hidden></div>
+            <div id="all-list"><p class="d-empty">暂无评论，快来抢沙发</p></div>
+            <div class="comment-more"><button type="button" id="comment-more" hidden>加载更多评论</button></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右栏 300px -->
+      <aside class="detail-col-side">
+        <section class="side-rank">
+          <div class="side-rank-head" id="rank-tabs">
+            <button type="button" class="active" data-rank="day">日榜</button>
+            <button type="button" data-rank="week">周榜</button>
+            <button type="button" data-rank="month">月榜</button>
+          </div>
+          <ol class="side-rank-list" id="rank-list"><li class="d-empty">加载中…</li></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ⑤ 页脚 -->
+  <footer class="footer footer-home">
+    <div class="site-container footer-friend">
+      <div class="frow">
+        <span class="row-label">软媒旗下网站：</span>
+        <a href="index.html">IT之家</a><a href="#">最会买 - 返利返现优惠券</a>
+        <a href="#">iPhone之家</a><a href="#">Win7之家</a>
+        <a href="#">Win10之家</a><a href="#">Win11之家</a>
+      </div>
+      <div class="frow">
+        <span class="row-label">软媒旗下软件：</span>
+        <a href="#">软媒手机APP应用</a><a href="#">魔方</a><a href="#">最会买</a><a href="#">要知</a>
+      </div>
+      <div class="frow friend-title"><span class="row-label">友情链接（QQ：734121）</span></div>
+      <div class="frow frow-links">
+        <a href="#">中华科技网</a><a href="#">凤凰科技网</a><a href="#">和讯科技</a>
+        <a href="#">电脑之家</a><a href="#">驱动之家</a><a href="#">C114通信网</a>
+        <a href="#">电子产品世界</a><a href="#">什么值得买</a><a href="#">雷峰网</a>
+        <a href="#">前瞻网</a><a href="#">速途网</a><a href="#">手机中国</a>
+        <a href="#">蜂鸟网</a><a href="#">卡饭网</a><a href="#">中关村手机</a><a href="#">亿邦动力网</a>
+      </div>
+      <div class="frow frow-links">
+        <a href="#">51CTO</a><a href="#">酷狗音乐</a><a href="#">中关村在线</a>
+        <a href="#">PChome科技</a><a href="#">纵横小说网</a><a href="#">北方IT网</a>
+        <a href="#">中情情报网</a><a href="#">智能电视网</a><a href="#">驱动中国</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <nav class="footer-nav" aria-label="底部导航">
+        <a href="about.html">关于IT之家</a><a href="about.html">联系我们</a><a href="about.html">加入软媒</a>
+        <a href="#">WAP版</a><a href="#">网站地图</a><a href="#">Archiver</a>
+      </nav>
+      <div class="site-container footer-copy">
+        <p>IT之家，软媒旗下科技门户网站 - 爱科技，爱这里。</p>
+        <p class="copy">Copyright © RuanMei.com, All Rights Reserved.<br>青岛软媒网络科技有限公司版权所有</p>
+        <p class="copy">鲁ICP备11065454号-10　鲁公网安备 3702020200026号</p>
+        <p class="report">违规内容举报　网络侵权举报　涉企网络辟谣专区　网上有害信息举报专区　违法不良信息举报电话：0532-83661100　举报邮箱：jubao@ruanmei.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ⑥ 右侧固定垂直工具栏 -->
+  <nav class="side-tools" aria-label="右侧工具">
+    <a href="https://m.ruanmei.com" target="_blank" rel="noopener" title="App" class="qr-entry">
+      <img src="images/tool-code.svg" alt="">
+      App
+      <span class="qr-pop"><b>IT之家App</b><img src="images/qr-app.png" alt="IT之家App二维码"></span>
+    </a>
+    <a href="javascript:void(0)" title="公众号" class="qr-entry">
+      <img src="images/tool-code.svg" alt="">
+      公众号
+      <span class="qr-pop"><b>IT之家微信公众号</b><img src="images/qr-wechat.png" alt="IT之家微信公众号二维码"></span>
+    </a>
+    <a href="tougao.html?v=20261208-20" title="投稿">
+      <img src="images/tool-post.svg" alt="">
+      投稿
+    </a>
+    <a href="profile.html" title="我的收藏">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17l-5.5 3 1.1-6.1L3.1 9.5l6.2-.9z"/></svg>
+      收藏
+    </a>
+    <button id="back-top" type="button" title="返回顶部">
+      <img src="images/tool-top.svg" alt="">
+      顶部
+    </button>
+  </nav>
+
+  <!-- ⑦ 术语解释浮层 -->
+  <button type="button" class="ai-term-btn" id="ai-term-btn" hidden>AI 解释</button>
+  <div class="ai-term-pop" id="ai-term-pop" hidden>
+    <div class="ai-term-head">
+      <strong id="ai-term-title"></strong>
+      <button type="button" class="ai-term-close" id="ai-term-close" aria-label="关闭">×</button>
+    </div>
+    <div class="ai-term-body" id="ai-term-body"></div>
+    <p class="ai-note">AI 生成，仅供参考</p>
+  </div>
+
+  <!-- ⑧ AI 悬浮助手：红底白字气泡（IT之家标志）+ 悬停菜单 + 方形面板 -->
+  <div class="ai-fab" id="ai-fab">
+    <div class="ai-fab-menu" id="ai-fab-menu">
+      <button type="button" class="ai-fab-item" data-ai="summary">
+        <span class="ai-fab-item-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>
+        </span>
+        <span class="ai-fab-item-text">AI 速览</span>
+      </button>
+      <button type="button" class="ai-fab-item" data-ai="ask">
+        <span class="ai-fab-item-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 1 0 0 14h1v4l4-4h-2A7 7 0 0 0 12 3z"/></svg>
+        </span>
+        <span class="ai-fab-item-text">AI 问答</span>
+      </button>
+    </div>
+    <button type="button" class="ai-fab-ball" id="ai-fab-ball" aria-label="AI 助手" aria-expanded="false">
+      <svg class="ai-fab-logo" viewBox="0 0 43 36" aria-hidden="true">
+        <rect x="7.5" y="3.5" width="29.5" height="23.5" fill="#ffffff"/>
+        <path fill="#d22222" fill-rule="evenodd" clip-rule="evenodd"
+          d="M41.1,0H1.8C0.8,0,0,0.8,0,1.9v26.3c0,1,0.9,2,1.9,2l22.7-0.1l7.8,5.9v-5.8H41c1,0,1.9-0.9,1.9-1.9V1.9C43,0.9,42.1,0,41.1,0z M14.3,26.3H7.7V3.9h6.7L14.3,26.3L14.3,26.3z M36.3,9.7h-5.7v16.5h-6.7V9.7h-5.7V3.9h18.2L36.3,9.7z"/>
+      </svg>
+      <span class="ai-fab-ring" aria-hidden="true"></span>
+    </button>
+
+    <section class="ai-panel" id="ai-panel" aria-label="AI 助手面板" aria-hidden="true">
+      <header class="ai-panel-head">
+        <span class="ai-panel-title" id="ai-panel-title">AI 速览</span>
+        <span class="ai-panel-state" id="ai-panel-state" hidden>生成中…</span>
+        <button type="button" class="ai-panel-close" id="ai-panel-close" aria-label="关闭">×</button>
+      </header>
+      <div class="ai-panel-body" id="ai-panel-body"></div>
+      <footer class="ai-panel-foot">AI 生成，仅供参考</footer>
+    </section>
+  </div>
+
+  <script src="js/wanghl-common.js?v=20261209-3"></script>
+  <script src="js/wanghl-detail.js?v=20261209-6"></script>
+  <script src="js/wanghl-auth.js?v=20261209-2"></script>
+</body>
+</html>
+

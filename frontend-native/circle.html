@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-08 -->
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT圈 - IT之家</title>
+  <link rel="icon" type="image/png" href="images/favicon-ithome.png">
+  <meta name="description" content="IT之家 IT圈 页面（课程实践项目）">
+  <link rel="stylesheet" href="css/wanghuilin.css?v=20261209-1">
+  <link rel="stylesheet" href="css/wanghl-home.css?v=20261209-3">
+  <link rel="stylesheet" href="css/wanghl-auth.css?v=20261209-1">
+</head>
+<body class="home-page site-home circle-page">
+  <!-- 主导航（与首页共用） -->
+  <header class="topbar" id="topbar">
+    <div class="site-container topbar-inner">
+      <a class="brand" href="index.html?v=20261208-20" aria-label="IT之家首页"><img src="images/logo-ithome-dark.svg" alt="IT之家"></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html?v=20261208-20">首页</a>
+        <a class="active" href="circle.html?v=20261208-20" id="nav-circle">IT圈</a>
+        <a href="zuihuimai.html?v=20261208-20">最会买</a>
+      </nav>
+      <nav class="user-nav" aria-label="用户导航">
+        <div class="nav-item has-drop">
+          <a href="#">设置 ▾</a>
+          <div class="dropdown dropdown-settings">
+            <div class="set-row">
+              <span class="set-label">日夜间</span>
+              <span class="seg" data-key="mode"><span data-val="auto" class="on">随系统</span><span data-val="light">浅色</span><span data-val="dark">深色</span></span>
+            </div>
+            <div class="set-row">
+              <span class="set-label">主题色</span>
+              <span class="switch" data-key="theme" data-val="black" role="switch" aria-checked="false"><span class="knob">黑色</span></span>
+            </div>
+          </div>
+        </div>
+        <a href="tougao.html?v=20261208-20">投稿</a>
+        <div class="nav-item has-drop">
+          <a href="#" id="nav-subscribe">订阅 ▾</a>
+          <div class="dropdown dropdown-sub">
+            <a href="https://www.ithome.com/rss/" target="_blank" rel="noopener">RSS订阅</a>
+            <a href="#" class="js-bookmark">收藏IT之家</a>
+          </div>
+        </div>
+        <div class="nav-item has-drop app-drop">
+          <a class="app-entry" href="#">软媒应用</a>
+          <div class="dropdown dropdown-app">
+            <a href="https://m.ruanmei.com/" target="_blank" rel="noopener">App客户端</a>
+            <a href="https://yaozhi.ruanmei.com/" target="_blank" rel="noopener">要知App</a>
+            <a href="https://mofang.ruanmei.com/" target="_blank" rel="noopener">软媒魔方</a>
+          </div>
+        </div>
+        <div class="nav-item has-drop login-item">
+          <a id="user-entry" class="user-entry" href="login.html">
+            <span class="user-name" id="user-name">登录</span>
+          </a>
+          <div class="dropdown dropdown-login">
+            <h4>登录账户，您可以：</h4>
+            <ul class="login-grid">
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>参与评论互动</li>
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M20 4C14 4 8 9 7 16l-3 3h4c8 0 12-7 12-15z"/><path d="M6 18c2-4 5-6 9-7"/></svg></span>评价文章质量</li>
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M3 17l3-9 4 5 2-8 2 8 4-5 3 9z"/><path d="M3 20h18"/></svg></span>开启等级增长</li>
+              <li><span class="li-icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17l-5.5 3 1.1-6.1L3.1 9.5l6.2-.9z"/></svg></span>收藏有用文章</li>
+            </ul>
+            <a class="login-btn" href="login.html">立即登录/注册</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- IT圈主体：本地高保真复刻，保持本站顶栏与地址不变 -->
+  <main class="site-container circle-main">
+    <section class="circle-hero">
+      <div class="circle-phone">
+        <img src="images/circle-phone.png" alt="IT之家 App">
+      </div>
+      <div class="circle-copy">
+        <h1>IT圈 - 圈圈精彩。</h1>
+        <h2>IT圈，原软媒论坛和IT之家社区，庞大人气和数量的兴趣圈和话题基地，分享知识、分享正能量、分享成长、分享前沿科技和数码世界的无穷乐趣。</h2>
+        <div class="circle-qr" id="circle-download">
+          <img src="images/circle-qr.svg" alt="扫描二维码下载IT之家App，尽享全新IT圈">
+        </div>
+        <h3>扫描二维码下载IT之家App，尽享全新IT圈。</h3>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚（与首页共用） -->
+  <footer class="footer footer-home">
+    <div class="site-container footer-friend">
+      <div class="frow">
+        <span class="row-label">软媒旗下网站：</span>
+        <a href="index.html">IT之家</a><a href="#">最会买 - 返利返现优惠券</a>
+        <a href="#">iPhone之家</a><a href="#">Win7之家</a>
+        <a href="#">Win10之家</a><a href="#">Win11之家</a>
+      </div>
+      <div class="frow">
+        <span class="row-label">软媒旗下软件：</span>
+        <a href="#">软媒手机APP应用</a><a href="#">魔方</a><a href="#">最会买</a><a href="#">要知</a>
+      </div>
+      <div class="frow friend-title"><span class="row-label">友情链接（QQ：734121）</span></div>
+      <div class="frow frow-links">
+        <a href="#">中华科技网</a><a href="#">凤凰科技网</a><a href="#">和讯科技</a>
+        <a href="#">电脑之家</a><a href="#">驱动之家</a><a href="#">C114通信网</a>
+        <a href="#">电子产品世界</a><a href="#">什么值得买</a><a href="#">雷峰网</a>
+        <a href="#">前瞻网</a><a href="#">速途网</a><a href="#">手机中国</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <nav class="footer-nav" aria-label="底部导航">
+        <a href="#">关于IT之家</a><a href="#">联系我们</a><a href="#">加入软媒</a>
+        <a href="#">WAP版</a><a href="#">网站地图</a><a href="#">Archiver</a>
+      </nav>
+      <div class="site-container footer-copy">
+        <p>IT之家，软媒旗下科技门户网站 - 爱科技，爱这里。</p>
+        <p class="copy">Copyright © RuanMei.com, All Rights Reserved.<br>青岛软媒网络科技有限公司版权所有</p>
+        <p class="report">本站为非官方课程实践项目，仅用于教学演示。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 右侧固定工具栏 -->
+  <nav class="side-tools" aria-label="右侧工具">
+    <a href="https://m.ruanmei.com" target="_blank" rel="noopener" title="App" class="qr-entry"><img src="images/tool-code.svg" alt="">App<span class="qr-pop"><b>IT之家App</b><img src="images/qr-app.png" alt="IT之家App二维码"></span></a>
+    <a href="javascript:void(0)" title="公众号" class="qr-entry"><img src="images/tool-code.svg" alt="">公众号<span class="qr-pop"><b>IT之家微信公众号</b><img src="images/qr-wechat.png" alt="IT之家微信公众号二维码"></span></a>
+    <a href="tougao.html?v=20261208-20" title="投稿"><img src="images/tool-post.svg" alt="">投稿</a>
+    <button id="back-top" type="button" title="返回顶部"><img src="images/tool-top.svg" alt="">顶部</button>
+  </nav>
+
+  <script src="js/wanghl-common.js?v=20261209-3"></script>
+  <script src="js/wanghl-pages.js?v=20261208-20"></script>
+  <script src="js/wanghl-theme.js?v=20261208-20"></script>
+  <script src="js/wanghl-auth.js?v=20261209-2"></script>
+</body>
+</html>
+

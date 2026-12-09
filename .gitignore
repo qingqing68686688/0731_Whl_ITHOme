@@ -1,0 +1,25 @@
+# 忽略构建产物与本地配置
+target/
+# 本地私有配置（大模型 Key）
+application-local.yml
+backend/src/main/resources/application-local.yml
+*.class
+*.log
+logs/
+uploads/*
+!uploads/.gitkeep
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+
+# 历史版本前端（已移出仓库，防止误加入）
+frontend/
+frontend-legacy/
+
+# 工具产物与临时目录（防止复发）
+.screenshots/
+.trae-html-share-packages/

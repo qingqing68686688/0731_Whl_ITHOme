@@ -1,0 +1,81 @@
+@charset "UTF-8";
+/* =====================================================================
+ * IT之家「关于本站」页样式（浅色，与投稿页同一套视觉语言）
+ * 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-08
+ * ===================================================================== */
+
+body.about-page {
+  margin: 0;
+  background: #f5f5f5;
+  color: #000;
+  font: 14px/1.8 "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+body.about-page a { color: inherit; text-decoration: none; }
+
+/* ---------- 顶部标题栏（白底，与投稿页一致） ---------- */
+.ab-header { height: 75px; background: #fff; }
+.ab-header-inner {
+  width: 1280px;
+  max-width: 100%;
+  height: 75px;
+  padding-left: max(0px, calc((100vw - 1280px) / 2));
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+.ab-brand { display: block; margin-top: 17px; }
+.ab-logo { display: block; width: 90px; height: 40px; }
+.ab-divider { margin: 20px 0 0 18px; color: #ddd; font-size: 22px; line-height: 26px; }
+.ab-title { margin: 26px 0 0 14px; color: #333; font-size: 14px; line-height: 20px; }
+
+/* ---------- 内容卡片 ---------- */
+.ab-main { padding: 24px 16px 60px; }
+.ab-card {
+  width: 1000px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 36px 46px 44px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.ab-card h1 {
+  margin: 0 0 18px;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #222;
+}
+.ab-card h2 {
+  position: relative;
+  margin: 30px 0 10px;
+  padding-left: 10px;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #222;
+}
+.ab-card h2::before {
+  content: "";
+  position: absolute; left: 0; top: 5px; bottom: 5px;
+  width: 4px; background: #d22222;
+}
+.ab-card p { margin: 0 0 8px; color: #444; font-size: 14px; }
+.ab-card ul { margin: 4px 0 8px; padding-left: 22px; list-style: disc; }
+.ab-card li { color: #444; font-size: 14px; line-height: 26px; }
+.ab-card code {
+  padding: 1px 5px; background: #f2f2f2; border: 1px solid #e6e6e6; border-radius: 2px;
+  font-family: Consolas, "Courier New", monospace; font-size: 13px; color: #c7254e;
+}
+.ab-back { margin-top: 34px; }
+.ab-back a {
+  display: inline-block; height: 38px; line-height: 38px; padding: 0 26px;
+  background: #d22222; color: #fff; font-size: 14px; border-radius: 19px;
+}
+.ab-back a:hover { background: #e23a3a; color: #fff; }
+
+@media (max-width: 760px) {
+  .ab-header-inner { padding-left: 14px; }
+  .ab-card { padding: 22px 18px 30px; }
+  .ab-card h1 { font-size: 21px; }
+}

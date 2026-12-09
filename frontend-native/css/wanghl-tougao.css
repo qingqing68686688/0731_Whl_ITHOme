@@ -1,0 +1,126 @@
+/*
+ * IT之家 原生前端 —— 投稿页
+ * 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-08
+ * 尺寸依据真实站 DevTools：titleBar 1280×75、titleLogo 90×40、infopanel 412×732、
+ *                         infopanel margin 0 100px 80px、字体 12px Microsoft YaHei
+ */
+
+body.tg-page {
+  margin: 0;
+  background: #f5f5f5;
+  color: #000;
+  font: 12px/1.6 "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+body.tg-page a { color: inherit; text-decoration: none; }
+
+/* ---------- 顶部标题栏（1280 × 75，白底） ---------- */
+.tg-header {
+  height: 75px;
+  background: #fff;
+}
+.tg-header-inner {
+  width: 1280px;
+  max-width: 100%;
+  height: 75px;
+  /* 在居中留白基础上再加同样宽度，让 logo 与左边框的距离变为原来的两倍 */
+  padding-left: max(0px, calc((100vw - 1280px) / 2));
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+.tg-brand { display: block; margin-top: 17px; }
+.tg-logo { display: block; width: 90px; height: 40px; }
+.tg-divider {
+  margin: 20px 0 0 18px;
+  color: #ddd;
+  font-size: 22px;
+  line-height: 26px;
+}
+.tg-title {
+  margin: 20px 0 0 18px;
+  color: #d22222;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+/* ---------- 内容区：两张 412×732 白色面板 ---------- */
+.tg-main {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 100px;
+  padding-top: 25px;
+}
+.tg-card {
+  width: 412px;
+  min-height: 732px;
+  margin: 0 0 80px;
+  padding: 36px 51px 40px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.tg-card h2 {
+  margin: 0 0 16px;
+  color: #333;
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 700;
+}
+.tg-card p {
+  margin: 0 0 10px;
+  color: #333;
+  font-size: 16px;
+  line-height: 26px;
+}
+.tg-bullet::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #d22222;
+  vertical-align: 3px;
+}
+.tg-strong { font-weight: 400; }
+
+/* ---------- 左侧 App 示意图（直接使用本地截图：250×177 / 250×114，margin 15px 0） ---------- */
+.tg-app-shot {
+  display: block;
+  width: 250px;
+  height: auto;
+  margin: 15px auto;
+}
+
+/* ---------- 右侧说明 ---------- */
+.tg-note {
+  margin-bottom: 24px;
+  padding: 14px 18px 4px;
+  border-radius: 6px;
+  background: #f7f7f7;
+}
+.tg-note p {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 28px;
+}
+.tg-note .tg-bullet::before { background: #333; }
+.tg-note a { color: #d22222; text-decoration: underline; }
+.tg-qq-line { color: #333 !important; }
+.tg-qq-title,
+.tg-paren { color: #d22222; }
+.tg-qq { color: #333; cursor: pointer; }
+.tg-qq:hover { color: #d22222; }
+.tg-sub-title {
+  margin: 30px 0 16px !important;
+  color: #333 !important;
+  font-size: 20px !important;
+  font-weight: 700;
+}
+
+@media (max-width: 1260px) {
+  .tg-header-inner { padding: 0 20px; }
+  .tg-main { flex-wrap: wrap; justify-content: center; gap: 20px; padding-left: 0 !important; }
+  .tg-card { margin: 0 0 40px; }
+}

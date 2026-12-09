@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-08 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 / 注册 - IT之家</title>
+  <link rel="icon" type="image/png" href="images/favicon-ithome.png">
+  <link rel="stylesheet" href="css/wanghuilin.css?v=20261209-1">
+  <link rel="stylesheet" href="css/wanghl-home.css?v=20261209-3">
+  <link rel="stylesheet" href="css/wanghl-login.css?v=20261209-2">
+</head>
+<body class="login-page">
+  <header class="lg-header">
+    <div class="lg-header-inner">
+      <a href="index.html" aria-label="IT之家首页"><img src="images/logo-ithome-dark.svg" alt="IT之家"></a>
+      <span>|</span>
+      <span>登录 / 注册</span>
+      <a class="back" href="index.html">返回首页 »</a>
+    </div>
+  </header>
+
+  <main class="lg-wrap">
+    <section class="lg-card">
+      <div class="lg-tabs">
+        <button type="button" class="active" data-tab="login">登录</button>
+        <button type="button" data-tab="register" id="go-register">注册</button>
+      </div>
+
+      <!-- 登录 -->
+      <form class="lg-form" id="form-login">
+        <div class="lg-field"><input id="login-username" type="text" placeholder="昵称 / 用户名" autocomplete="username"></div>
+        <div class="lg-field"><input id="login-password" type="password" placeholder="密码" autocomplete="current-password"></div>
+        <label class="lg-agree">
+          <input type="checkbox" id="login-agree">
+          <span>我已阅读并同意 <a href="#" class="js-tip">《用户协议》</a> 和 <a href="#" class="js-tip">《隐私政策》</a></span>
+        </label>
+        <button type="submit" class="lg-submit">登 录</button>
+        <p class="lg-tip">还没有账号？<a href="register.html">立即注册</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="lg-footer">IT之家，软媒旗下科技门户网站 - 爱科技，爱这里。</footer>
+
+  <script src="js/wanghl-common.js?v=20261209-3"></script>
+  <script>
+    (function () {
+      var WHL = window.WHL;
+      var tabs = document.querySelectorAll('.lg-tabs button');
+      var loginForm = document.getElementById('form-login');
+
+      function switchTab(name) {
+        if (name === 'register') { location.href = 'register.html'; return; }
+        Array.prototype.forEach.call(tabs, function (b) {
+          b.classList.toggle('active', b.dataset.tab === 'login');
+        });
+        loginForm.hidden = false;
+      }
+      Array.prototype.forEach.call(tabs, function (b) {
+        b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.js-tip'), function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          WHL.toast('该页面为课程演示占位');
+        });
+      });
+
+      function targetUrl() {
+        var q = new URLSearchParams(location.search).get('redirect');
+        if (q && q !== 'login.html') return q;
+        if (document.referrer && !/login\.html|register\.html/.test(document.referrer)) return document.referrer;
+        return 'index.html';
+      }
+
+      // 从注册页跳转回来时自动回填用户名
+      var prefill = new URLSearchParams(location.search).get('username');
+      if (prefill) {
+        document.getElementById('login-username').value = prefill;
+        document.getElementById('login-password').focus();
+      }
+
+      loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var u = document.getElementById('login-username').value.trim();
+        var p = document.getElementById('login-password').value;
+        if (!u) { WHL.toast('请输入用户名'); return; }
+        if (!p) { WHL.toast('请输入密码'); return; }
+        if (!document.getElementById('login-agree').checked) {
+          WHL.toast('请先阅读并同意用户协议和隐私政策'); return;
+        }
+        var btn = loginForm.querySelector('.lg-submit');
+        btn.disabled = true; btn.textContent = '登录中...';
+        try {
+          var data = await WHL.request('/user/login', { method: 'POST', body: { username: u, password: p } });
+          localStorage.setItem('whl_token', data.token);
+          localStorage.setItem('whl_user', JSON.stringify(data.user));
+          WHL.toast('登录成功，欢迎 ' + ((data.user && (data.user.nickname || data.user.username)) || u));
+          setTimeout(function () { location.href = targetUrl(); }, 600);
+        } catch (err) {
+          WHL.toast(err.message || '登录失败');
+          btn.disabled = false; btn.textContent = '登 录';
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>

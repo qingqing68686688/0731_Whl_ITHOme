@@ -1,0 +1,68 @@
+# IT之家 PC 端模仿 —— 后端配置
+# 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-11-30
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ithome
+  # 本地私有配置（大模型 Key 等），不纳入版本库
+  config:
+    import: optional:classpath:application-local.yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ithome?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# 业务配置
+wanghl:
+  jwt:
+    secret: wanghl-ithome-jwt-secret-key-2026-neusoft-0731-must-be-long-enough
+    expire: 604800000          # 7 天，单位毫秒
+  upload:
+    # 相对路径：默认落在后端启动目录下的 uploads/，换机器无需修改
+    path: ./uploads/
+    url-prefix: /api/uploads/
+  # 大模型调用（OpenAI 兼容接口）。未配置 Key 时接口直接返回「服务未配置」，不返回任何假内容
+  # Key 通过环境变量 WANGHL_LLM_API_KEY 或本地 application-local.yml 注入，禁止写入代码与版本库
+  llm:
+    base-url: https://api.siliconflow.cn/v1/chat/completions
+    model: deepseek-ai/DeepSeek-V3
+    api-key: ${WANGHL_LLM_API_KEY:}
+    enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.neusoft.ithome: debug

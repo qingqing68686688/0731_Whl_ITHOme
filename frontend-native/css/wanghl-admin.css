@@ -1,0 +1,209 @@
+/*
+ * IT之家 内容管理后台样式（原生 CSS，无框架、无 CDN）
+ * 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-09
+ */
+:root {
+  --font: "Microsoft YaHei", "PingFang SC", -apple-system, "Segoe UI", Arial, sans-serif;
+  --red: #d22222;
+  --red-dark: #b01c1c;
+  --dark: #1f2329;
+  --dark-2: #262b33;
+  --bg: #f2f4f6;
+  --surface: #fff;
+  --line: #e3e6ea;
+  --text: #1f2329;
+  --muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body.admin-page {
+  min-height: 100vh; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 14px;
+}
+
+/* ---------- 顶栏 ---------- */
+.admin-topbar {
+  position: sticky; top: 0; z-index: 50; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; background: var(--dark);
+}
+.admin-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.admin-brand img { height: 40px; width: auto; }
+.admin-brand span { color: #fff; font-size: 18px; letter-spacing: 1px; }
+.admin-top-actions { display: flex; align-items: center; gap: 18px; }
+.admin-link { color: #c9cdd4; text-decoration: none; font-size: 14px; }
+.admin-link:hover { color: #fff; }
+.admin-user { color: #ffb4b4; font-size: 13px; }
+.admin-logout {
+  height: 32px; padding: 0 14px; border: 1px solid #4a5058; border-radius: 4px;
+  background: transparent; color: #e5e7eb; font-size: 13px; font-family: var(--font); cursor: pointer;
+}
+.admin-logout:hover { border-color: var(--red); background: var(--red); color: #fff; }
+
+/* ---------- 布局 ---------- */
+.admin-shell { display: flex; min-height: calc(100vh - 64px); }
+.admin-side {
+  width: 220px; flex-shrink: 0; background: var(--dark-2);
+  display: flex; flex-direction: column;
+}
+.admin-menu-list { padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; }
+.admin-menu {
+  display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px;
+  border: 0; border-radius: 5px; background: transparent; color: #c9cdd4;
+  font-size: 15px; font-family: var(--font); text-align: left; cursor: pointer;
+}
+.admin-menu i { font-style: normal; width: 18px; text-align: center; font-size: 15px; }
+.admin-menu:hover { background: #313740; color: #fff; }
+.admin-menu.active { background: var(--red); color: #fff; }
+.admin-side-foot { margin-top: auto; padding: 18px 16px; color: #7c8490; font-size: 12px; line-height: 1.8; }
+
+.admin-main { flex: 1; min-width: 0; padding: 24px 28px 40px; }
+.admin-view { display: none; }
+.admin-view.active { display: block; }
+
+.view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.view-head h1 { margin: 0 0 6px; font-size: 22px; }
+.view-head p { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* ---------- 仪表盘 ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stat-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.stat-card span { color: var(--muted); font-size: 13px; }
+.stat-card strong { font-size: 30px; line-height: 1.1; font-weight: 600; }
+.stat-card em { font-style: normal; font-size: 12px; color: #9aa1a9; }
+
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.panel { padding: 16px 18px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.panel h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.chart { width: 100%; height: 320px; }
+
+/* ---------- 工具条与按钮 ---------- */
+.toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.toolbar input {
+  height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 5px;
+  background: #fff; font-size: 14px; font-family: var(--font); outline: none;
+}
+.toolbar input:focus { border-color: var(--red); }
+.toolbar input[type="search"] { width: 260px; }
+.toolbar input[type="number"] { width: 160px; }
+.btn {
+  height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: 5px;
+  background: #fff; color: var(--text); font-size: 14px; font-family: var(--font); cursor: pointer;
+}
+.btn:hover { border-color: #c9cdd4; background: #f7f8fa; }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-dark); }
+.btn:disabled { opacity: .55; cursor: default; }
+
+/* ---------- 表格 ---------- */
+.table-wrap { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th {
+  padding: 11px 12px; background: #f7f8fa; color: #5b6470; font-weight: 600;
+  text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line);
+}
+.admin-table td { padding: 11px 12px; border-bottom: 1px solid #eef0f2; vertical-align: middle; }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table tbody tr:hover { background: #fafbfc; }
+.admin-table .title-link {
+  display: block; color: var(--text); text-decoration: none;
+  max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.admin-table .title-link:hover { color: var(--red); }
+.admin-table .clip {
+  display: block; max-width: 320px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.table-empty { padding: 34px 0; text-align: center; color: #9aa1a9; }
+
+.tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; line-height: 18px; }
+.tag.on { background: #eaf6ec; color: #2f7d3a; }
+.tag.off { background: #f3f4f6; color: #6b7280; }
+.tag.draft { background: #fff4e5; color: #a35a00; }
+
+.link-btn {
+  margin-right: 12px; padding: 0; border: 0; background: none;
+  color: #2f6fbf; font-size: 13px; font-family: var(--font); cursor: pointer;
+}
+.link-btn:last-child { margin-right: 0; }
+.link-btn:hover { text-decoration: underline; }
+.link-btn.danger { color: #c52020; }
+
+.pager {
+  display: flex; align-items: center; justify-content: flex-end; gap: 14px;
+  margin-top: 14px; color: var(--muted); font-size: 13px;
+}
+.pager button {
+  height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 4px;
+  background: #fff; color: var(--text); font-size: 13px; font-family: var(--font); cursor: pointer;
+}
+.pager button:disabled { opacity: .5; cursor: default; }
+
+/* ---------- 弹窗 ---------- */
+.admin-modal {
+  position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-start; justify-content: center;
+  padding: 40px 16px; background: rgba(15, 18, 22, .55); overflow: auto;
+}
+.admin-modal[hidden] { display: none; }
+.admin-dialog { width: 720px; max-width: 100%; background: #fff; border-radius: 10px; box-shadow: 0 18px 48px rgba(0, 0, 0, .25); }
+.admin-dialog-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+}
+.admin-dialog-head h2 { margin: 0; font-size: 17px; }
+.admin-dialog-head button {
+  border: 0; background: none; color: #8a929c; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.admin-dialog-head button:hover { color: var(--red); }
+
+.admin-form { padding: 18px 20px 20px; }
+.form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-row.two > label { display: flex; flex-direction: column; gap: 6px; }
+.form-row > label { display: flex; flex-direction: column; gap: 6px; color: #4b5563; font-size: 13px; }
+.form-row i { color: var(--red); font-style: normal; }
+.admin-form input, .admin-form select, .admin-form textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 5px;
+  background: #fff; color: var(--text); font-size: 14px; font-family: var(--font); outline: none;
+}
+.admin-form textarea { resize: vertical; line-height: 1.6; }
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { border-color: var(--red); }
+.cover-field { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cover-field input[type="file"] { width: auto; padding: 0; border: 0; }
+.cover-preview img { width: 120px; height: 68px; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+/* ---------- 403 与提示 ---------- */
+.admin-denied {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; background: var(--bg); font-family: var(--font); text-align: center;
+}
+.admin-denied h1 { margin: 0; font-size: 26px; }
+.admin-denied p { margin: 0; color: var(--muted); }
+.admin-denied a { color: var(--red); }
+
+.app-toast {
+  position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%);
+  max-width: 80vw; padding: 10px 18px; border-radius: 4px;
+  background: rgba(0, 0, 0, .82); color: #fff; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9999;
+}
+.app-toast.show { opacity: 1; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1100px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .admin-side { width: 64px; }
+  .admin-menu { justify-content: center; padding: 0; font-size: 0; }
+  .admin-menu i { font-size: 18px; }
+  .admin-side-foot { display: none; }
+  .admin-brand span { display: none; }
+  .admin-main { padding: 18px 14px 30px; }
+}

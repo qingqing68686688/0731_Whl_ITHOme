@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-08 -->
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的收藏 - IT之家</title>
+  <link rel="icon" type="image/png" href="images/favicon-ithome.png">
+  <meta name="description" content="IT之家 我的收藏（课程实践项目）">
+  <link rel="stylesheet" href="css/wanghuilin.css?v=20261209-1">
+  <link rel="stylesheet" href="css/wanghl-home.css?v=20261209-3">
+  <link rel="stylesheet" href="css/wanghl-auth.css?v=20261209-1">
+  <link rel="stylesheet" href="css/wanghl-list.css?v=20261208-2">
+</head>
+<body class="home-page site-home profile-page">
+  <!-- ① 主导航（sticky 吸顶） -->
+  <header class="topbar" id="topbar">
+    <div class="site-container topbar-inner">
+      <a class="brand" href="index.html?v=20261208-20" aria-label="IT之家首页"><img src="images/logo-ithome-dark.svg" alt="IT之家"></a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html?v=20261208-20">首页</a>
+        <a href="circle.html?v=20261208-20">IT圈</a>
+        <a href="zuihuimai.html?v=20261208-20">最会买</a>
+      </nav>
+      <nav class="user-nav" aria-label="用户导航">
+        <div class="nav-item has-drop">
+          <a href="#">设置 ▾</a>
+          <div class="dropdown dropdown-settings">
+            <div class="set-row">
+              <span class="set-label">日夜间</span>
+              <span class="seg" data-key="mode"><span data-val="auto" class="on">随系统</span><span data-val="light">浅色</span><span data-val="dark">深色</span></span>
+            </div>
+            <div class="set-row">
+              <span class="set-label">主题色</span>
+              <span class="switch" data-key="theme" data-val="black" role="switch" aria-checked="false"><span class="knob">黑色</span></span>
+            </div>
+          </div>
+        </div>
+        <a href="tougao.html?v=20261208-20">投稿</a>
+        <div class="nav-item has-drop">
+          <a href="#">订阅 ▾</a>
+          <div class="dropdown dropdown-sub">
+            <a href="https://www.ithome.com/rss/" target="_blank" rel="noopener">RSS订阅</a>
+            <a href="#" class="js-bookmark">收藏IT之家</a>
+          </div>
+        </div>
+        <div class="nav-item has-drop app-drop">
+          <a class="app-entry" href="#">软媒应用</a>
+          <div class="dropdown dropdown-app">
+            <a href="https://m.ruanmei.com/" target="_blank" rel="noopener">App客户端</a>
+            <a href="https://yaozhi.ruanmei.com/" target="_blank" rel="noopener">要知App</a>
+            <a href="https://mofang.ruanmei.com/" target="_blank" rel="noopener">软媒魔方</a>
+          </div>
+        </div>
+        <div class="nav-item has-drop login-item">
+          <a id="user-entry" class="user-entry" href="login.html">
+            <span class="user-name" id="user-name">登录</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ② 收藏列表 -->
+  <main class="site-container profile-wrap">
+    <div class="list-head">
+      <h1 class="d-sec-title">我的收藏</h1>
+      <span class="list-count" id="fav-count"></span>
+    </div>
+    <div class="fav-box" id="fav-box">
+      <p class="fav-empty">加载中…</p>
+    </div>
+  </main>
+
+  <!-- ③ 页脚 -->
+  <footer class="footer footer-home">
+    <div class="site-container footer-friend">
+      <div class="frow">
+        <span class="row-label">软媒旗下网站：</span>
+        <a href="index.html">IT之家</a><a href="zuihuimai.html">最会买 - 返利返现优惠券</a>
+        <a href="#">iPhone之家</a><a href="#">Win7之家</a>
+        <a href="#">Win10之家</a><a href="#">Win11之家</a>
+      </div>
+      <div class="frow">
+        <span class="row-label">软媒旗下软件：</span>
+        <a href="#">软媒手机APP应用</a><a href="#">魔方</a><a href="#">最会买</a><a href="#">要知</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <nav class="footer-nav" aria-label="底部导航">
+        <a href="about.html">关于IT之家</a><a href="about.html">联系我们</a><a href="about.html">加入软媒</a>
+        <a href="#">WAP版</a><a href="#">网站地图</a><a href="#">Archiver</a>
+      </nav>
+      <div class="site-container footer-copy">
+        <p>IT之家，软媒旗下科技门户网站 - 爱科技，爱这里。</p>
+        <p class="copy">Copyright © RuanMei.com, All Rights Reserved.<br>青岛软媒网络科技有限公司版权所有</p>
+        <p class="report">本站为非官方课程实践项目，仅用于教学演示。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/wanghl-common.js?v=20261209-3"></script>
+  <script src="js/wanghl-profile.js?v=20261209-1"></script>
+  <script src="js/wanghl-theme.js?v=20261207-2"></script>
+  <script src="js/wanghl-auth.js?v=20261209-2"></script>
+</body>
+</html>
+
