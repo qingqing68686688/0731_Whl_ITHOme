@@ -490,6 +490,7 @@ body.home-page.theme-red.theme-light .side-tools button {
 }
 .side-tools a:last-child, .side-tools button:last-child { margin-bottom: 0; }
 .side-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.side-tools .iconfont { width: 18px; height: 18px; font-size: 18px; line-height: 18px; }
 .side-tools a:hover, .side-tools button:hover { background: var(--red); color: #fff; border-color: var(--red); }
 #back-top { display: none; }
 #back-top.show { display: flex; }

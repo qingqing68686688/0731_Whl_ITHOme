@@ -624,7 +624,9 @@ body.detail-page .ticker b { width: 36px; height: 36px; font-size: 20px; }
 .ai-fab-item:hover { border-color: #d22222; background: #2f2020; color: #fff; }
 .ai-fab-item-ico { display: inline-flex; width: 18px; height: 18px; }
 .ai-fab-item-ico svg { width: 18px; height: 18px; fill: #e05656; }
+.ai-fab-item-ico .iconfont { color: #e05656; font-size: 18px; line-height: 18px; }
 .ai-fab-item:hover .ai-fab-item-ico svg { fill: #ff6b6b; }
+.ai-fab-item:hover .ai-fab-item-ico .iconfont { color: #ff6b6b; }
 
 /* 方形面板（点击选项后滑出） */
 .ai-panel {

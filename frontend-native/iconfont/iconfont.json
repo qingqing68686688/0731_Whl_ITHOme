@@ -1,0 +1,100 @@
+{
+  "id": "5243590",
+  "name": "高级网页设计",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "77191",
+      "name": "二维码",
+      "font_class": "erweima",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "1267180",
+      "name": "二维码",
+      "font_class": "erweima1688",
+      "unicode": "e6c8",
+      "unicode_decimal": 59080
+    },
+    {
+      "icon_id": "2593623",
+      "name": "二维码",
+      "font_class": "erweima1",
+      "unicode": "e614",
+      "unicode_decimal": 58900
+    },
+    {
+      "icon_id": "4933306",
+      "name": "二维码",
+      "font_class": "erweima2",
+      "unicode": "e71e",
+      "unicode_decimal": 59166
+    },
+    {
+      "icon_id": "6548531",
+      "name": "二维码",
+      "font_class": "erweima3",
+      "unicode": "e654",
+      "unicode_decimal": 58964
+    },
+    {
+      "icon_id": "48658781",
+      "name": "gamepad",
+      "font_class": "svglo-2026-10-10-07-24-35",
+      "unicode": "e708",
+      "unicode_decimal": 59144
+    },
+    {
+      "icon_id": "48658816",
+      "name": "gift",
+      "font_class": "svglo-2026-10-10-07-30-51",
+      "unicode": "e70a",
+      "unicode_decimal": 59146
+    },
+    {
+      "icon_id": "48663811",
+      "name": "agent",
+      "font_class": "agent",
+      "unicode": "eb3c",
+      "unicode_decimal": 60220
+    },
+    {
+      "icon_id": "48663881",
+      "name": "assist",
+      "font_class": "assist",
+      "unicode": "eb43",
+      "unicode_decimal": 60227
+    },
+    {
+      "icon_id": "48664186",
+      "name": "compress",
+      "font_class": "compress",
+      "unicode": "eb68",
+      "unicode_decimal": 60264
+    },
+    {
+      "icon_id": "48664190",
+      "name": "conference",
+      "font_class": "conference",
+      "unicode": "eb69",
+      "unicode_decimal": 60265
+    },
+    {
+      "icon_id": "48664193",
+      "name": "conceal",
+      "font_class": "conceal",
+      "unicode": "eb6a",
+      "unicode_decimal": 60266
+    },
+    {
+      "icon_id": "48665304",
+      "name": "ranked",
+      "font_class": "ranked",
+      "unicode": "ec81",
+      "unicode_decimal": 60545
+    }
+  ]
+}
