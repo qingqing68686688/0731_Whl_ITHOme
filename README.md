@@ -203,7 +203,23 @@ python -m http.server 5500
 - 页面文字全部由 HTML + CSS 渲染，不使用带文字的截图充当配图。
 - 大模型接口未配置 API Key 或调用失败时返回统一中文提示，不返回任何假内容；密钥只在后端配置，前端不接触。
 
-## 十二、发布链接
+## 十二、提交物清单（Web 架构技术大作业）
 
-- Gitee 公开仓库：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>
+本分支 web-arch-assignment 汇总本次大作业的全部提交内容：
 
+| 类别 | 文件 / 目录 | 说明 |
+| --- | --- | --- |
+| 项目报告 | 24001010731-王慧琳-Web架构技术大作业报告.docx | 30 页，含需求、设计、实现、测试与总结 |
+| 报告 PDF | 24001010731-王慧琳-Web架构技术大作业报告.pdf | 与 docx 同版的只读副本 |
+| 后端源码 | ackend/ | Spring Boot 3.2 + MyBatis-Plus + MySQL + Redis |
+| 前端源码 | rontend-native/ | 原生 HTML/CSS/JS，12 个页面、11 个脚本 |
+| 数据库脚本 | 24001010731-王慧琳.sql、ackend/src/main/resources/sql/init.sql | 9 张业务表与种子数据 |
+| 设计文档 | 24001010731-王慧琳-database.md、24001010731-王慧琳-interface.md、24001010731-王慧琳-prompt.md | 数据库、接口、AI 提示词 |
+| 过程文档 | docs/ | 需求、AI 方案、截图等 |
+
+演示视频 24001010731-王慧琳.mp4（约 58MB）不放入 Git 仓库，随压缩包提交，网盘链接：待补充。
+
+## 十三、仓库说明
+
+- 仓库地址：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>
+- 提交分支：web-arch-assignment（main 为早期历史，内容不完整，请以本分支为准）
