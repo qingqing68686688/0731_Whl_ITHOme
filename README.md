@@ -212,6 +212,7 @@ python -m http.server 5500
 | 项目报告 | 24001010731-王慧琳.docx | 结构完整，含 Git 发布链接、原型稿或参考截图、提示词截图 |
 | 提示词记录 | 24001010731-王慧琳-prompt.md | 13 条，含时间、提示词全文、模型名称、产出与修改 |
 | 演示视频 | 24001010731-王慧琳.mp4 | 项目介绍、功能演示、技术亮点、AI 使用说明 |
+| 源码包 | 24001010731-王慧琳.zip | 前后端源码与静态资源，另可直接浏览仓库内 backend/、frontend-native/ |
 | 后端源码 | backend/ | Spring Boot 3.2 + MyBatis-Plus + MySQL + Redis |
 | 前端源码 | frontend-native/ | 原生 HTML/CSS/JS，12 个页面、11 个脚本 |
 | 数据库脚本 | 24001010731-王慧琳.sql、backend/src/main/resources/sql/init.sql | 9 张业务表与种子数据 |
@@ -222,6 +223,6 @@ python -m http.server 5500
 
 ## 十三、仓库说明
 
-- Gitee：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>（存放《Web 架构技术》大作业提交物：源代码包、演示视频、项目报告）
+- Gitee：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>（main 分支为《高级网页设计 I》三级项目提交物，web-arch-assignment 分支为《Web 架构技术》大作业提交物）
 - GitHub：<https://github.com/qingqing68686688/0731_Whl_ITHOme>（存放《高级网页设计 I》三级项目提交物）
-- 提交分支：web-arch-assignment
+- 提交分支：web-arch-assignment / main
