@@ -61,6 +61,7 @@ public class WanghlNewsService {
     }
 
     /** 文章价值投票：同一用户同一文章只保留一票，可取消或切换 */
+    /** 文章价值投票：同一用户同一文章只保留一票，可取消或切换 */
     public Map<String, Object> vote(Long newsId, Long userId, int type) {
         WanghlNews news = newsMapper.selectById(newsId);
         if (news == null || (news.getStatus() != null && news.getStatus() == 0)) {

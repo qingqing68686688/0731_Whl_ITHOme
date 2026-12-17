@@ -9,6 +9,9 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -67,13 +70,14 @@ public class WanghlFileService {
         if (!matchesImageHeader(file, ext)) {
             throw new WanghlBusinessException(400, "文件内容不是有效的图片");
         }
-        File dir = new File(uploadPath);
+        File dir = new File(uploadPath).getAbsoluteFile();
         if (!dir.exists() && !dir.mkdirs()) {
             throw new WanghlBusinessException(500, "创建上传目录失败");
         }
         String filename = UUID.randomUUID().toString().replace("-", "") + "." + ext;
-        try {
-            file.transferTo(new File(dir, filename));
+        Path target = new File(dir, filename).toPath();
+        try (InputStream in = file.getInputStream()) {
+            Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             log.error("文件保存失败: {}", e.getMessage(), e);
             throw new WanghlBusinessException(500, "文件上传失败");

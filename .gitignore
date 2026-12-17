@@ -26,3 +26,6 @@ frontend-legacy/
 
 # Office 临时锁定文件
 ~$*
+
+# 后台上传的运行时图片（不纳入版本库）
+backend/uploads/

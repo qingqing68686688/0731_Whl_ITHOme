@@ -1,10 +1,10 @@
 # IT之家 PC 端模仿
 
-> 姓名：Wanghl（王慧琳）　学号：0731　日期：2026-12-07
+> 姓名：Wanghl（王慧琳）　学号：24001010731　日期：2026-12-07
 >
 > 一份代码同时满足两门课程要求：
-> - 《高级网页设计 I》三级项目：原生前端 11 页 + 后台管理（含仪表盘）
-> - 《Web 架构技术》大作业：Spring Boot + MyBatis-Plus + MySQL + Redis，41 个 RESTful 主接口
+> - 《高级网页设计 I》三级项目：前台 11 页 + 后台管理 1 页（含仪表盘）
+> - 《Web 架构技术》大作业：Spring Boot + MyBatis-Plus + MySQL + Redis，53 个 RESTful 接口方法
 
 ---
 
@@ -82,7 +82,7 @@ ITHome/
 
 | 模块 | 状态 |
 | --- | --- |
-| 后端 9 表 / 41 个 RESTful 主接口 / JWT + 切面鉴权 / Redis / Swagger / 上传 / 日志 / 单测（4 个测试类） | 已完成 |
+| 后端 9 表 / 53 个 RESTful 接口方法 / JWT + 切面鉴权 / Redis / Swagger / 上传 / 日志 / 单测（4 个测试类） | 已完成 |
 | 前端首页、IT资讯、列表、详情、登录注册、个人收藏 | 已完成 |
 | IT圈、最会买、投稿、关于 | 已完成 |
 | 后台管理（仪表盘/资讯/栏目/评论）与双身份入口 | 已完成 |
@@ -164,7 +164,7 @@ python -m http.server 5500
 | 我的收藏 | profile.html | 资料修改、收藏列表、退出登录 |
 | 后台管理 | admin.html | 仪表盘（ECharts）、资讯/栏目/评论增删改查、分页搜索、封面上传 |
 
-## 八、接口清单（41 个 RESTful 主接口，旧路径保留兼容）
+## 八、接口清单（53 个 RESTful 接口方法，旧路径保留兼容）
 
 完整请求/响应字段详见 `docs/0731-Wanghl-interface.md`。答辩演示以本节 RESTful 路径为准；原 `/news/add`、`/category/update` 等动作式路径仍保留，仅用于兼容旧页面。
 
@@ -203,23 +203,26 @@ python -m http.server 5500
 - 页面文字全部由 HTML + CSS 渲染，不使用带文字的截图充当配图。
 - 大模型接口未配置 API Key 或调用失败时返回统一中文提示，不返回任何假内容；密钥只在后端配置，前端不接触。
 
-## 十二、提交物清单（Web 架构技术大作业）
+## 十二、提交物清单（《高级网页设计 I》三级项目）
 
-本分支 web-arch-assignment 汇总本次大作业的全部提交内容：
+本分支汇总本次三级项目的全部提交内容，Gitee 与 GitHub 两个公开仓库内容一致：
 
 | 类别 | 文件 / 目录 | 说明 |
 | --- | --- | --- |
-| 项目报告 | 24001010731-王慧琳-Web架构技术大作业报告.docx | 30 页，含需求、设计、实现、测试与总结 |
-| 报告 PDF | 24001010731-王慧琳-Web架构技术大作业报告.pdf | 与 docx 同版的只读副本 |
-| 后端源码 | ackend/ | Spring Boot 3.2 + MyBatis-Plus + MySQL + Redis |
-| 前端源码 | rontend-native/ | 原生 HTML/CSS/JS，12 个页面、11 个脚本 |
-| 数据库脚本 | 24001010731-王慧琳.sql、ackend/src/main/resources/sql/init.sql | 9 张业务表与种子数据 |
+| 项目报告 | 24001010731-王慧琳.docx | 结构完整，含 Git 发布链接、原型稿或参考截图、提示词截图 |
+| 提示词记录 | 24001010731-王慧琳-prompt.md | 13 条，含时间、提示词全文、模型名称、产出与修改 |
+| 演示视频 | 24001010731-王慧琳.mp4 | 项目介绍、功能演示、技术亮点、AI 使用说明 |
+| 后端源码 | backend/ | Spring Boot 3.2 + MyBatis-Plus + MySQL + Redis |
+| 前端源码 | frontend-native/ | 原生 HTML/CSS/JS，12 个页面、11 个脚本 |
+| 数据库脚本 | 24001010731-王慧琳.sql、backend/src/main/resources/sql/init.sql | 9 张业务表与种子数据 |
 | 设计文档 | 24001010731-王慧琳-database.md、24001010731-王慧琳-interface.md、24001010731-王慧琳-prompt.md | 数据库、接口、AI 提示词 |
 | 过程文档 | docs/ | 需求、AI 方案、截图等 |
 
-演示视频 24001010731-王慧琳.mp4（约 58MB）不放入 Git 仓库，随压缩包提交，网盘链接：待补充。
+演示视频 24001010731-王慧琳.mp4 直接放在仓库根目录，不放入源码压缩包内。
 
 ## 十三、仓库说明
 
-- 仓库地址：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>
+- Gitee：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>
+- GitHub：<https://github.com/qingqing68686688/0731_Whl_ITHOme>
 - 提交分支：web-arch-assignment（main 为早期历史，内容不完整，请以本分支为准）
+- 本仓库另保留《Web 架构技术》大作业的报告与设计文档，不属于本次三级项目提交清单。

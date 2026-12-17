@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
-
+//继承的是 MyBatis-Plus 的 BaseMapper，然后调 insert 时，接口能返回新 id。
 /**
  * 资讯 Mapper
  * 姓名：Wanghl（王慧琳）  学号：0731  日期：2026-12-04

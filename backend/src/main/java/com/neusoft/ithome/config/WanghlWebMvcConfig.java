@@ -77,6 +77,7 @@ public class WanghlWebMvcConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // 上传文件访问路径 /api/uploads/xxx
         registry.addResourceHandler("/uploads/**")
-                .addResourceLocations("file:" + uploadPath);
+                // 用绝对路径，避免相对路径在 Tomcat 临时工作目录下解析失败
+                .addResourceLocations("file:" + new java.io.File(uploadPath).getAbsoluteFile() + java.io.File.separator);
     }
 }

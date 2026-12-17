@@ -31,6 +31,7 @@ public class WanghlJwtUtil {
     /**
      * 生成 token，负载中包含用户ID、账号与角色
      */
+    //签发，登录时什么时候签发，前端
     public String generateToken(Long userId, String username, String role) {
         JwtBuilder builder = Jwts.builder()
                 .subject(String.valueOf(userId))
