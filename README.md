@@ -222,7 +222,6 @@ python -m http.server 5500
 
 ## 十三、仓库说明
 
-- Gitee：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>
-- GitHub：<https://github.com/qingqing68686688/0731_Whl_ITHOme>
-- 提交分支：web-arch-assignment（main 为早期历史，内容不完整，请以本分支为准）
-- 本仓库另保留《Web 架构技术》大作业的报告与设计文档，不属于本次三级项目提交清单。
+- Gitee：<https://gitee.com/wanghuilin-1/0731_-wanghl_-ithome>（存放《Web 架构技术》大作业提交物：源代码包、演示视频、项目报告）
+- GitHub：<https://github.com/qingqing68686688/0731_Whl_ITHOme>（存放《高级网页设计 I》三级项目提交物）
+- 提交分支：web-arch-assignment
